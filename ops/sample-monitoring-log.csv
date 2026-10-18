@@ -1,0 +1,6 @@
+# INVENTED VALUES - shows the log format only. Not usage data from any organisation.
+week,review,live_use_cases,use_cases_emitting,rejected_rows,raw_email_rejects,overrides,overrides_without_rationale,prep_minutes,note
+2026-W36,,7,4,12,1,,,,first week of events; one owner exported names
+2026-W37,,7,5,3,0,,,,
+2026-W38,,7,6,2,0,,,,
+2026-W39,R1,7,6,3,0,1,0,55,one override (UC03) with rationale in the minutes

@@ -1,0 +1,6 @@
+use_case_id,date,decision,decided_by_role,note,recommendation_seen,changed_by_pack
+UC02,2026-07-15,Iterate,AI Review Committee,Add claim-type templates before re-review,Iterate,no
+UC05,2026-06-30,Keep,AI Review Committee,Scaled to all regions in June,Healthy,no
+UC01,2026-09-24,Scale,AI Review Committee,Roll out to second-line support in Q4,Scale,yes
+UC03,2026-09-24,Iterate,AI Review Committee,Sponsor asked for one more cycle after content refresh,Stop,no
+UC08,2026-09-24,Scale,AI Review Committee,,Iterate,no

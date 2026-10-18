@@ -1,0 +1,10 @@
+id,name,business_unit,owner_role,stage,launch_date,target_users,minutes_saved_per_task,monthly_cost_eur
+UC01,Customer email drafting,Customer Service,Head of Customer Care,pilot,2026-06-01,120,6,1800
+UC02,Claims file summariser,Operations,Claims Operations Lead,pilot,2026-05-18,80,12,2500
+UC03,HR policy assistant,Human Resources,HR Services Manager,pilot,2026-04-20,200,3,3000
+UC04,Meeting minutes assistant,Group Functions,Chief of Staff,scale,2026-01-12,400,8,4200
+UC05,Sales proposal generator,Sales,Sales Excellence Lead,scale,2026-02-02,150,20,3500
+UC06,Contract obligations register,Legal,Legal Operations Manager,pilot,2026-09-09,25,15,600
+UC07,Supplier risk screening,Procurement,Procurement Director,idea,2026-11-02,40,25,0
+UC08,Code review helper,IT,Engineering Manager,pilot,2026-07-06,60,15,900
+UC09,Internal translation bot,Group Functions,Chief of Staff,retired,2025-10-01,300,5,0

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use or refer to this software, please cite it as below."
+type: software
+title: ai-adoption-tracker
+abstract: "Evidence for an AI review committee: which pilots to scale, which to iterate, which to stop, and why."
+authors:
+  - given-names: Flavio
+    family-names: Mericio
+version: 0.1.0
+date-released: "2026-10-18"
+license: MIT
+repository-code: "https://github.com/flam7791/ai-adoption-tracker"
+url: "https://github.com/flam7791/ai-adoption-tracker"
+keywords:
+  - ai-adoption
+  - ai-portfolio
+  - stage-gate
+  - value-tracking
+  - ai-governance

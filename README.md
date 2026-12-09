@@ -122,6 +122,11 @@ synthetic data.
   plan starts with them).
 - Repeat use as defined saturates for healthy pilots (D7).
 
+## Related repositories
+
+- [ai-value-realisation](https://github.com/flam7791/ai-value-realisation): the value side of the same review. This tracker shows whether a pilot is used; that one shows whether its benefits were measured against a baseline and validated by Finance, and keeps hours freed apart from cash.
+- [feedback-to-roadmap](https://github.com/flam7791/feedback-to-roadmap): what users say about a pilot the committee chose to iterate.
+
 ## Author
 
 Built by Flavio ([@flam7791](https://github.com/flam7791)), who works on enterprise AI adoption and

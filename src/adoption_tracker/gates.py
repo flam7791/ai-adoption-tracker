@@ -39,7 +39,7 @@ class Check:
     direction: str  # ">=" or "<"
 
     def text(self) -> str:
-        v = "n/a" if self.value is None else _fmt(self.name, self.value)
+        v = "n/a" if self.value is None else shown(self.name, self.value, self.threshold)
         return f"{LABELS.get(self.name, self.name)} {v} (needs {self.direction} {_fmt(self.name, self.threshold)})"
 
 
@@ -61,6 +61,20 @@ def _fmt(name: str, x: float) -> str:
     if name == "value_to_cost":
         return f"{x:.1f}x"
     return f"{x:g}"
+
+
+def _exact(x: float) -> float:
+    """Drop floating-point noise only: 1 - 8/10 is 0.19999999999999996, and a 20% drop is a 20% drop."""
+    return round(x, 9)
+
+
+def shown(name: str, value: float, threshold: float) -> str:
+    """The value as the pack prints it, with more digits when rounding would hide a near miss
+    ("1.996x (needs >= 2.0x)", never "2.0x (needs >= 2.0x)")."""
+    text = _fmt(name, value)
+    if text == _fmt(name, threshold) and _exact(value) != _exact(threshold):
+        return f"{value:.3f}x" if name == "value_to_cost" else f"{value:.2%}"
+    return text
 
 
 def load_config(path: str | Path | None) -> dict:
@@ -97,7 +111,7 @@ def _pilot(uc: UseCase, m: Metrics, p: dict) -> Recommendation:
     values = {"adoption": m.adoption, "repeat_use": m.repeat_use,
               "satisfaction": m.satisfaction, "value_to_cost": m.value_to_cost}
     scale_checks = tuple(
-        Check(k, values[k], t, values[k] is not None and values[k] >= t, ">=")
+        Check(k, values[k], t, values[k] is not None and _exact(values[k]) >= t, ">=")
         for k, t in p["scale_when_all"].items()
     )
     if all(c.passed for c in scale_checks):
@@ -107,17 +121,17 @@ def _pilot(uc: UseCase, m: Metrics, p: dict) -> Recommendation:
     if m.weeks_live >= p["stop_after_weeks"]:
         stop_hits = [
             (k, values[k], t) for k, t in p["stop_when_any"].items()
-            if values[k] is not None and values[k] < t
+            if values[k] is not None and _exact(values[k]) < t
         ]
         if stop_hits:
-            reasons = tuple(f"{LABELS[k]} {_fmt(k, v)} is below the stop floor of {_fmt(k, t)}" for k, v, t in stop_hits)
+            reasons = tuple(f"{LABELS[k]} {shown(k, v, t)} is below the stop floor of {_fmt(k, t)}" for k, v, t in stop_hits)
             return Recommendation(uc.id, STOP, reasons + (f"live {m.weeks_live} weeks",), scale_checks)
     return Recommendation(uc.id, ITERATE, tuple(f"not yet: {c.text()}" for c in failed), scale_checks)
 
 
 def _scaled(uc: UseCase, m: Metrics, s: dict) -> Recommendation:
     reasons = []
-    decline = (1 - m.active_users / m.prev_active_users) if m.prev_active_users else 0.0
+    decline = _exact(1 - m.active_users / m.prev_active_users) if m.prev_active_users else 0.0
     checks = (
         Check("decline", decline, s["decline_alert"], decline < s["decline_alert"], "<"),
         Check("satisfaction", m.satisfaction, s["satisfaction_floor"],
@@ -126,6 +140,8 @@ def _scaled(uc: UseCase, m: Metrics, s: dict) -> Recommendation:
     if decline >= s["decline_alert"]:
         reasons.append(f"active users down {decline:.0%} on the previous window "
                        f"({m.prev_active_users} -> {m.active_users})")
+    elif m.active_users == 0:
+        reasons.append("no active users in this window or the previous one")
     if m.satisfaction is not None and m.satisfaction < s["satisfaction_floor"]:
         reasons.append(f"satisfaction {m.satisfaction:.0%} below floor {s['satisfaction_floor']:.0%}")
     if reasons:

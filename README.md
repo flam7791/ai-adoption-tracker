@@ -73,10 +73,21 @@ flowchart LR
 | Scale | adoption >= 40%, repeat use >= 50%, satisfaction >= 70% and value/cost >= 2.0, all together |
 | Stop | after 8 weeks, adoption < 15%, satisfaction < 50% or value/cost < 1.0, any one |
 | Iterate | everything else, naming the criteria not yet met |
-| At risk (scaled use cases) | active users down 20% or more on the previous window, or satisfaction under 60% |
+| At risk (scaled use cases) | active users down 20% or more on the previous window, no active users at all, or satisfaction under 60% |
 
 Definitions are written once ([`metrics.py`](src/adoption_tracker/metrics.py), the PRD) and
 applied to every use case, so a 40-user pilot and a 400-user service are compared the same way.
+
+## Evaluation: the thresholds, tested where they bite
+
+[28 cases](evals/cases.jsonl) written from the product spec, most of them on or next to a threshold,
+each with its arithmetic. The runner writes the usage out as events, so the metric definitions and
+the gates are tested together. The released version was scored before anything was fixed.
+
+| Version | Cases passed | What failed |
+|---|---|---|
+| [0.1.0](evals/results/v0.1.0.json) | 22 of 28 | A drop of exactly 20% read as "Healthy" (floating-point error, three cases); a scaled use case nobody used read as "Healthy"; value/cost of 1.996 rounded up into "Scale", and 0.996 out of "Stop" |
+| [0.2.0](evals/results/v0.2.0.json) | 28 of 28 | Nothing. A regression result on the cases it was fixed against, not an estimate on new ones |
 
 ## From backlog to code
 
@@ -109,15 +120,19 @@ this tracker's event format, so its stage-gate review rests on usage.
 
 Context first (a [build spec](docs/build-spec.md) and the discovery), then the loop the user
 follows (validate, measure, recommend, decide), then acceptance criteria written before code,
-then the build, then tests as evaluation: 25 tests, every one tied to a story, all twelve
-[evaluation cases](evals/EVALS.md) must-pass and run on every push. The pilot operating model is
+then the build, then the tests, every one tied to a story. The [evaluation](evals/EVALS.md) runs
+beside them on every push. The pilot operating model is
 in [OPERATIONS.md](OPERATIONS.md); designed for a pilot, operated so far as a prototype on
 synthetic data.
 
 ## Limitations
 
+Intended use, failure modes and oversight are in the [system card](SYSTEM_CARD.md).
+
 - Value relies on owners' assumed minutes saved until US-10 ships.
 - Thresholds are a reasoned starting point, not calibrated on real portfolios.
+- A pilot that nobody uses gives no feedback, so it stays at "Insufficient data" however old it is
+  (D4). The weeks live and zero users are in the pack; the committee has to read them.
 - Discovery is assumption-led; no user interviews were run for this portfolio version (the pilot
   plan starts with them).
 - Repeat use as defined saturates for healthy pilots (D7).

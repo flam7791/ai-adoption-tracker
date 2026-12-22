@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased
+## v0.2.0 - 2026-12-22
+
+Some recommendations change: re-run the last pack before comparing it with a new one.
+
+- **Fixed:** a scaled use case that lost exactly 20% of its users is "At risk", as documented. Floating-point error made it "Healthy" (10 to 8 users, 5 to 4, 35 to 28).
+- **Fixed:** a scaled use case with no users in two windows is "At risk". It was reported "Healthy".
+- **Fixed:** value/cost is compared unrounded: 1.996 no longer passes a gate of 2.0, and 0.996 no longer escapes the stop floor of 1.0. The pack prints the extra digits when rounding would hide the difference.
+- **Added:** an evaluation of 28 cases written from the product spec, run in CI, with the v0.1.0 result (22/28) recorded.
+- System card; `aief check --strict` in CI, so the repository is held to the portfolio's engineering standards.
+- `value_to_cost` in the JSON pack has three decimals instead of two.
 - Repository hygiene, no behaviour change: Dependabot for GitHub Actions and Python dependencies; actions/checkout and actions/setup-python at v7, as in the platform repositories; SECURITY.md and CITATION.cff; AGENTS.md for coding agents.
 
 ## v0.1.0 - 2026-10-18

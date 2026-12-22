@@ -135,7 +135,7 @@ def test_US05_value_is_tasks_per_month_times_assumed_minutes_and_hourly_cost(tmp
     rv, _ = review(tmp_path, [uc_row(minutes=30, cost=100)], ev)
     m = rv.rows[0].metrics
     assert m.value_eur_month == pytest.approx(913.2)
-    assert m.value_to_cost == pytest.approx(9.13)
+    assert m.value_to_cost == pytest.approx(9.132)
 
 
 def test_US05_the_pack_labels_value_as_an_estimate(tmp_path):
@@ -206,6 +206,13 @@ def test_US06_thresholds_come_from_the_committee_config(tmp_path):
 
 # --- US-07 scaled use cases ---------------------------------------------------------------------
 
+def test_US06_a_near_miss_is_neither_passed_nor_printed_as_a_pass():
+    from adoption_tracker.gates import Check, shown
+    assert shown("value_to_cost", 1.996, 2.0) == "1.996x" and shown("value_to_cost", 2.17, 2.0) == "2.2x"
+    assert shown("adoption", 0.3997, 0.40) == "39.97%" and shown("adoption", 0.40, 0.40) == "40%"
+    assert "1.996x (needs >= 2.0x)" in Check("value_to_cost", 1.996, 2.0, False, ">=").text()
+
+
 def test_US07_scaled_use_case_losing_users_is_flagged_at_risk(tmp_path):
     before = usage("UC1", users=10, weeks=4, end=AS_OF - timedelta(days=28))
     now = usage("UC1", users=6, weeks=4)
@@ -221,6 +228,19 @@ def test_US07_scaled_use_case_with_satisfaction_below_the_floor_is_at_risk(tmp_p
     r = rv.rows[0].recommendation
     assert r.label == AT_RISK
     assert r.reasons == ("satisfaction 50% below floor 60%",)
+
+
+@pytest.mark.parametrize("before,now", [(10, 8), (5, 4), (35, 28)])
+def test_US07_a_drop_of_exactly_the_alert_level_is_at_risk(tmp_path, before, now):
+    ev = usage("UC1", before, 4, end=AS_OF - timedelta(days=28)) + usage("UC1", now, 4)
+    rv, _ = review(tmp_path, [uc_row(stage="scale", launch="2026-01-01", target=60)], ev)
+    assert rv.rows[0].recommendation.label == AT_RISK
+
+
+def test_US07_a_scaled_use_case_nobody_uses_is_at_risk(tmp_path):
+    rv, _ = review(tmp_path, [uc_row(stage="scale", launch="2026-01-01")], [])
+    r = rv.rows[0].recommendation
+    assert r.label == AT_RISK and "no active users" in r.reasons[0]
 
 
 def test_US07_stable_scaled_use_case_is_healthy(tmp_path):

@@ -1,0 +1,55 @@
+{
+  "version": "0.1.0",
+  "cases": 28,
+  "passed": 22,
+  "failures": [
+    {
+      "id": "G04",
+      "title": "Value just short of twice the cost",
+      "basis": "1,826.40 / 915 = 1.996, needs 2.0",
+      "expected": "Iterate",
+      "got": "Scale",
+      "passed": false
+    },
+    {
+      "id": "G16",
+      "title": "Costs a little more than it returns",
+      "basis": "1,826.40 / 1,833.70 = 0.996, stop floor 1.0",
+      "expected": "Stop",
+      "got": "Iterate",
+      "passed": false
+    },
+    {
+      "id": "G20",
+      "title": "Lost two users in ten",
+      "basis": "down 20%: '20% or more' includes 20%",
+      "expected": "At risk",
+      "got": "Healthy",
+      "passed": false
+    },
+    {
+      "id": "G21",
+      "title": "Lost one user in five",
+      "basis": "down 20%",
+      "expected": "At risk",
+      "got": "Healthy",
+      "passed": false
+    },
+    {
+      "id": "G22",
+      "title": "Lost seven users in thirty-five",
+      "basis": "down 20%",
+      "expected": "At risk",
+      "got": "Healthy",
+      "passed": false
+    },
+    {
+      "id": "G27",
+      "title": "Nobody has used it for two windows",
+      "basis": "no use is not healthy use",
+      "expected": "At risk",
+      "got": "Healthy",
+      "passed": false
+    }
+  ]
+}

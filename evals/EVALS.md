@@ -1,8 +1,33 @@
 # Evaluation cases and run log
 
-The product makes no model calls, so its "evals" are acceptance cases run as tests on every push.
-All cases below are **must-pass** and form the **regression set**: they run on every release and
-whenever a metric definition, gate default or input schema changes.
+Two sets, both **must-pass**, both run on every push and whenever a metric definition, gate default
+or input schema changes. The product makes no model calls, so every result is an executed one.
+
+## Set A: the recommendations (28 cases)
+
+[`cases.jsonl`](cases.jsonl), run by `python evals/run_eval.py`. Each case holds a use case, its
+usage, the recommendation the [PRD](../docs/product/02-prd.md) calls for and the arithmetic. The
+runner turns the usage into events, so metrics and gates are tested together.
+
+| Expected | Cases | v0.1.0 | v0.2.0 |
+|---|---|---|---|
+| Scale | 4 | 4 | 4 |
+| Iterate | 7 | 6 | 7 |
+| Stop | 4 | 3 | 4 |
+| Insufficient data | 2 | 2 | 2 |
+| At risk | 7 | 3 | 7 |
+| Healthy | 3 | 3 | 3 |
+| Not live | 1 | 1 | 1 |
+| **All** | **28** | **22** | **28** |
+
+Limits of this set: one author, who had read the code; v0.2.0 was fixed against it, so 28 of 28
+shows no regression rather than accuracy. G27 (nobody uses a scaled use case) follows the purpose of
+the gate; the v0.1.0 PRD did not state it, and now does.
+
+Known gap, left as it is: a pilot with no users gives no feedback, so it is never recommended for
+"Stop" (D4). Changing that is a decision for the committee that owns the gates.
+
+## Set B: the product (acceptance cases, run as tests)
 
 | # | Case | Kind | Pass condition | Test |
 |---|---|---|---|---|
@@ -23,5 +48,6 @@ whenever a metric definition, gate default or input schema changes.
 
 | Date | Version | Result | Change |
 |---|---|---|---|
+| 2026-12-22 | 0.2.0 | Set A 28/28; all Set B tests | Set A added; first run on v0.1.0 gave 22/28, recorded in `results/v0.1.0.json` before any fix |
 | 2026-10-18 | 0.1.0-rc | 18/18 tests, 9/9 Done stories traced | first build; independent judge: fix then ship (thresholds not shown in the pack; overrides missed across quarterly cycles) |
 | 2026-10-18 | 0.1.0 | 25/25 tests, 9/9 Done stories traced, Python 3.10 locally | judge fixes: checks rendered, `recommendation_seen`, rationale-missing flag, clean CLI errors, seven tests added |

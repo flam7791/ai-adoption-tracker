@@ -48,3 +48,11 @@ by the next pack, the evidence has moved and the decision is out of the window.
 **Decision.** Each decision records `recommendation_seen`; overrides are judged against it, and
 the pack marks overrides without a rationale. Decisions without it fall back to today's
 recommendation inside the window.
+
+### D9 - Evaluate at the thresholds, separately from the story tests (Dec 2026)
+**Context.** All 25 tests of v0.1.0 were green while a drop of exactly 20% read as "Healthy".
+**Decision.** 28 cases written from the PRD, most of them on or next to a threshold, run in CI as a
+gate. Values are compared unrounded, and the pack prints extra digits when rounding would hide a
+near miss.
+**Why.** A committee will argue about the case that sits on the line, so the tool has to be right
+there first.

@@ -59,7 +59,7 @@ by a named test ([../team/traceability.md](../team/traceability.md)).
 | Scale | adoption >= 40% **and** repeat use >= 50% **and** satisfaction >= 70% **and** value/cost >= 2.0 |
 | Stop | after 8 weeks, adoption < 15% **or** satisfaction < 50% **or** value/cost < 1.0 |
 | Iterate | everything else, naming the criteria not yet met |
-| At risk (scaled) | active users down 20%+ on the previous window, or satisfaction under 60% |
+| At risk (scaled) | active users down 20%+ on the previous window, no active users at all, or satisfaction under 60% |
 
 Why these numbers: they are a starting position for the committee to argue with, not a finding.
 The decision log ([06](06-decision-log.md), D3) records why they live in config.

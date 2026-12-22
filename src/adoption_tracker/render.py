@@ -39,10 +39,10 @@ def _checks(r: Row) -> list[str]:
 
 def _checks_short(r: Row) -> list[tuple[bool, str]]:
     """Compact form for the HTML table: (passed, 'adoption 67% / >= 40%')."""
-    from .gates import LABELS, _fmt
+    from .gates import LABELS, _fmt, shown
     out = []
     for c in r.recommendation.checks:
-        v = "n/a" if c.value is None else _fmt(c.name, c.value)
+        v = "n/a" if c.value is None else shown(c.name, c.value, c.threshold)
         out.append((c.passed, f"{LABELS.get(c.name, c.name)} {v} / {c.direction} {_fmt(c.name, c.threshold)}"))
     return out
 
@@ -101,7 +101,7 @@ def to_json(rv: Review) -> str:
                 "weeks_live": m.weeks_live, "active_users": m.active_users, "target_users": r.use_case.target_users,
                 "adoption": round(m.adoption, 4), "repeat_use": m.repeat_use and round(m.repeat_use, 4),
                 "satisfaction": m.satisfaction and round(m.satisfaction, 4), "feedback": m.feedback_count,
-                "tasks": m.tasks, "value_eur_month": m.value_eur_month, "value_to_cost": m.value_to_cost,
+                "tasks": m.tasks, "value_eur_month": m.value_eur_month, "value_to_cost": None if m.value_to_cost is None else round(m.value_to_cost, 3),
                 "weekly_active": list(m.weekly_active),
             },
             "decision": None if r.decision is None else {

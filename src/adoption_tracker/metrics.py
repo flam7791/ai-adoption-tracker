@@ -90,6 +90,6 @@ def compute(uc: UseCase, events: list[Event], as_of: date, window_weeks: int, ho
         feedback_negative=neg,
         satisfaction=sat,
         value_eur_month=round(value, 2),
-        value_to_cost=round(v2c, 2) if v2c is not None else None,
+        value_to_cost=v2c,  # not rounded: 1.996 is not 2.0 at a gate
         weekly_active=tuple(weekly),
     )

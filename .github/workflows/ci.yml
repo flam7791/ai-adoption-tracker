@@ -17,7 +17,13 @@ jobs:
         run: pytest -q
       - name: Definition of Done - every Done story has a test
         run: python tools/trace.py
+      - name: Evaluation gate - 28 cases written from the spec
+        run: python evals/run_eval.py
       - name: Sample review pack builds
         run: adoption-tracker review --register data/sample/register.csv --events data/sample/events.csv --decisions data/sample/decisions.csv --as-of 2026-09-30 --out out
+      - name: Engineering standards (ai-engineering-framework)
+        run: |
+          pip install "git+https://github.com/flam7791/ai-engineering-framework@v0.3.0"
+          aief check --strict .
       - name: Scrub for material that must not be public
         run: python tools/scrub_check.py .

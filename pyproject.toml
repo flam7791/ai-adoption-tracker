@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-adoption-tracker"
-version = "0.2.0"
+version = "0.3.0"
 description = "Evidence for scale / iterate / stop decisions on an AI use-case portfolio"
 readme = "README.md"
 license = { text = "MIT" }
@@ -36,6 +36,7 @@ mccabe.max-complexity = 15
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["E501", "E402"]
+"site/demo.py" = ["E501"]  # sentences for the page
 "src/adoption_tracker/render.py" = ["E501"]
 
 [tool.mypy]

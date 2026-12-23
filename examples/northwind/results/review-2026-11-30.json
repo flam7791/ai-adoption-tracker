@@ -1,0 +1,317 @@
+{
+  "as_of": "2026-11-30",
+  "window_weeks": 4,
+  "totals": {
+    "use_cases": 8,
+    "live": 8,
+    "value_eur_month": 54239.0,
+    "cost_eur_month": 12167.0,
+    "decisions_this_review": 0,
+    "decisions_changed_by_pack": 0,
+    "overrides": 0,
+    "overrides_without_rationale": 0
+  },
+  "data_issues": {},
+  "use_cases": [
+    {
+      "id": "UC01",
+      "name": "Customer email drafting",
+      "business_unit": "Retail Bank",
+      "stage": "pilot",
+      "recommendation": "Scale",
+      "reasons": [
+        "all scale criteria met"
+      ],
+      "metrics": {
+        "weeks_live": 17,
+        "active_users": 44,
+        "target_users": 60,
+        "adoption": 0.7333,
+        "repeat_use": 1.0,
+        "satisfaction": 0.9362,
+        "feedback": 47,
+        "tasks": 1056,
+        "value_eur_month": 8265.76,
+        "value_to_cost": 6.586,
+        "weekly_active": [
+          44,
+          44,
+          44,
+          44,
+          44,
+          44,
+          44,
+          44,
+          44,
+          44,
+          44,
+          44
+        ]
+      },
+      "decision": null
+    },
+    {
+      "id": "UC03",
+      "name": "Contact-centre voice coaching",
+      "business_unit": "Retail Bank",
+      "stage": "pilot",
+      "recommendation": "Scale",
+      "reasons": [
+        "all scale criteria met"
+      ],
+      "metrics": {
+        "weeks_live": 21,
+        "active_users": 37,
+        "target_users": 40,
+        "adoption": 0.925,
+        "repeat_use": 1.0,
+        "satisfaction": 0.9565,
+        "feedback": 46,
+        "tasks": 2220,
+        "value_eur_month": 13515.36,
+        "value_to_cost": 15.017,
+        "weekly_active": [
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37
+        ]
+      },
+      "decision": null
+    },
+    {
+      "id": "UC06",
+      "name": "Payments investigation agent",
+      "business_unit": "Retail Bank",
+      "stage": "pilot",
+      "recommendation": "Scale",
+      "reasons": [
+        "all scale criteria met"
+      ],
+      "metrics": {
+        "weeks_live": 12,
+        "active_users": 15,
+        "target_users": 24,
+        "adoption": 0.625,
+        "repeat_use": 1.0,
+        "satisfaction": 0.8182,
+        "feedback": 22,
+        "tasks": 480,
+        "value_eur_month": 7514.33,
+        "value_to_cost": 4.976,
+        "weekly_active": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ]
+      },
+      "decision": null
+    },
+    {
+      "id": "UC05",
+      "name": "CV screening",
+      "business_unit": "Human Resources",
+      "stage": "pilot",
+      "recommendation": "Stop",
+      "reasons": [
+        "adoption 13% is below the stop floor of 15%",
+        "value/cost 0.1x is below the stop floor of 1.0x",
+        "live 26 weeks"
+      ],
+      "metrics": {
+        "weeks_live": 26,
+        "active_users": 4,
+        "target_users": 30,
+        "adoption": 0.1333,
+        "repeat_use": 1.0,
+        "satisfaction": 0.5556,
+        "feedback": 9,
+        "tasks": 32,
+        "value_eur_month": 278.31,
+        "value_to_cost": 0.146,
+        "weekly_active": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "decision": null
+    },
+    {
+      "id": "UC08",
+      "name": "Briefing assistant",
+      "business_unit": "Executive Office",
+      "stage": "pilot",
+      "recommendation": "Stop",
+      "reasons": [
+        "value/cost 0.977x is below the stop floor of 1.0x",
+        "live 13 weeks"
+      ],
+      "metrics": {
+        "weeks_live": 13,
+        "active_users": 9,
+        "target_users": 12,
+        "adoption": 0.75,
+        "repeat_use": 1.0,
+        "satisfaction": 0.8667,
+        "feedback": 15,
+        "tasks": 72,
+        "value_eur_month": 1565.49,
+        "value_to_cost": 0.977,
+        "weekly_active": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ]
+      },
+      "decision": null
+    },
+    {
+      "id": "UC02",
+      "name": "Claims file summariser",
+      "business_unit": "Insurance",
+      "stage": "pilot",
+      "recommendation": "Iterate",
+      "reasons": [
+        "not yet: adoption 34% (needs >= 40%)",
+        "not yet: satisfaction 65% (needs >= 70%)"
+      ],
+      "metrics": {
+        "weeks_live": 17,
+        "active_users": 17,
+        "target_users": 50,
+        "adoption": 0.34,
+        "repeat_use": 1.0,
+        "satisfaction": 0.6471,
+        "feedback": 17,
+        "tasks": 272,
+        "value_eur_month": 2838.75,
+        "value_to_cost": 2.581,
+        "weekly_active": [
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17
+        ]
+      },
+      "decision": null
+    },
+    {
+      "id": "UC04",
+      "name": "Service-desk assistant",
+      "business_unit": "Group Technology",
+      "stage": "scale",
+      "recommendation": "Healthy",
+      "reasons": [
+        "usage and satisfaction within bounds"
+      ],
+      "metrics": {
+        "weeks_live": 39,
+        "active_users": 38,
+        "target_users": 45,
+        "adoption": 0.8444,
+        "repeat_use": 1.0,
+        "satisfaction": 0.9375,
+        "feedback": 32,
+        "tasks": 1216,
+        "value_eur_month": 6345.44,
+        "value_to_cost": 3.733,
+        "weekly_active": [
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38
+        ]
+      },
+      "decision": null
+    },
+    {
+      "id": "UC07",
+      "name": "Life underwriting score",
+      "business_unit": "Insurance",
+      "stage": "scale",
+      "recommendation": "Healthy",
+      "reasons": [
+        "usage and satisfaction within bounds"
+      ],
+      "metrics": {
+        "weeks_live": 43,
+        "active_users": 25,
+        "target_users": 28,
+        "adoption": 0.8929,
+        "repeat_use": 1.0,
+        "satisfaction": 0.6522,
+        "feedback": 23,
+        "tasks": 800,
+        "value_eur_month": 13915.43,
+        "value_to_cost": 6.325,
+        "weekly_active": [
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25
+        ]
+      },
+      "decision": null
+    }
+  ]
+}

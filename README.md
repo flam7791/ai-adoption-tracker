@@ -2,15 +2,17 @@
 
 [![CI](https://github.com/flam7791/ai-adoption-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/flam7791/ai-adoption-tracker/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 
-**Evidence for an AI review committee: which pilots to scale, which to iterate, which to stop, and why.**
+**Which AI pilots to scale, change or stop, and why.**
 
-A generative-AI centre of excellence soon has a dozen pilots across business units and no
-comparable view of which ones are used and worth what they cost. Reviews run on anecdotes. This
-MVP turns two CSV files (the use-case register and usage events) into a review pack where every
-recommendation shows the measured values and the thresholds behind it. The tool recommends; the
-committee decides.
+**[Try it in your browser](https://flam7791.github.io/ai-adoption-tracker/)**, nothing to install. Chapter 2 of 6 of the [Northwind story](https://github.com/flam7791/governed-ai-platform/tree/main/northwind): one fictional group, eight AI uses, six tools.
 
-> Independent portfolio project. Northwind Group is fictional and every data row is synthetic.
+**The problem.** A group soon has a dozen AI pilots and no common view of which ones are used and worth what they cost. Reviews run on anecdotes.
+
+[![The demo page: share of intended users per AI use, with a recommendation for each](docs/img/demo.png)](https://flam7791.github.io/ai-adoption-tracker/)
+
+**The result.** Two spreadsheets in, one recommendation per pilot out, each with the measured value and the threshold behind it. Move the committee's bar in the demo and the recommendations follow. The committee decides.
+
+> Independent project. Every organisation in it is fictional and all data is synthetic.
 
 ## Read it as a product case (about 10 minutes)
 
@@ -144,6 +146,4 @@ Intended use, failure modes and oversight are in the [system card](SYSTEM_CARD.m
 
 ## Author
 
-Built by Flavio ([@flam7791](https://github.com/flam7791)), who works on enterprise AI adoption and
-governance and builds AI automation for SMEs. Product artefacts and MVP by the author; the team
-pack is what he would hand to a team taking it to pilot.
+Built by Flavio ([@flam7791](https://github.com/flam7791)). MIT licence.

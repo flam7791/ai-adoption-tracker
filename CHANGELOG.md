@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.0 - 2026-12-23
+
+- **Added:** a [demo page](https://flam7791.github.io/ai-adoption-tracker/) that runs this repository's own code in the browser. CI tries every option of every control.
+- **Added:** `examples/northwind`, this tool's chapter in a [story shared by six tools](https://github.com/flam7791/governed-ai-platform/tree/main/northwind), each using what the others produced.
+- CI now checks style, types and a complexity limit; the results are unchanged.
+- README: the same short opening as every other project here: the problem, a picture, the result.
+
 ## v0.2.0 - 2026-12-22
 
 Some recommendations change: re-run the last pack before comparing it with a new one.

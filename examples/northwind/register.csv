@@ -1,0 +1,9 @@
+id,name,business_unit,owner_role,stage,launch_date,target_users,minutes_saved_per_task,monthly_cost_eur
+UC01,Customer email drafting,Retail Bank,Head of Customer Care,pilot,2026-08-03,60,9,1255
+UC02,Claims file summariser,Insurance,Head of Claims,pilot,2026-08-03,50,12,1100
+UC03,Contact-centre voice coaching,Retail Bank,Head of Customer Care,pilot,2026-07-06,40,7,900
+UC04,Service-desk assistant,Group Technology,Head of Service Desk,scale,2026-03-02,45,6,1700
+UC05,CV screening,Human Resources,Head of Talent Acquisition,pilot,2026-06-01,30,10,1900
+UC06,Payments investigation agent,Retail Bank,Head of Payments,pilot,2026-09-07,24,18,1510
+UC07,Life underwriting score,Insurance,Head of Life Underwriting,scale,2026-02-02,28,20,2200
+UC08,Briefing assistant,Executive Office,none recorded,pilot,2026-08-31,12,25,1602

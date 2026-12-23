@@ -111,8 +111,8 @@ def _pilot(uc: UseCase, m: Metrics, p: dict) -> Recommendation:
     values = {"adoption": m.adoption, "repeat_use": m.repeat_use,
               "satisfaction": m.satisfaction, "value_to_cost": m.value_to_cost}
     scale_checks = tuple(
-        Check(k, values[k], t, values[k] is not None and _exact(values[k]) >= t, ">=")
-        for k, t in p["scale_when_all"].items()
+        Check(k, v, t, v is not None and _exact(v) >= t, ">=")
+        for k, t in p["scale_when_all"].items() for v in (values[k],)
     )
     if all(c.passed for c in scale_checks):
         return Recommendation(uc.id, SCALE, ("all scale criteria met",), scale_checks)
@@ -120,8 +120,8 @@ def _pilot(uc: UseCase, m: Metrics, p: dict) -> Recommendation:
     failed = [c for c in scale_checks if not c.passed]
     if m.weeks_live >= p["stop_after_weeks"]:
         stop_hits = [
-            (k, values[k], t) for k, t in p["stop_when_any"].items()
-            if values[k] is not None and _exact(values[k]) < t
+            (k, v, t) for k, t in p["stop_when_any"].items() for v in (values[k],)
+            if v is not None and _exact(v) < t
         ]
         if stop_hits:
             reasons = tuple(f"{LABELS[k]} {shown(k, v, t)} is below the stop floor of {_fmt(k, t)}" for k, v, t in stop_hits)

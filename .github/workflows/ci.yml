@@ -21,6 +21,11 @@ jobs:
         run: python evals/run_eval.py
       - name: Sample review pack builds
         run: adoption-tracker review --register data/sample/register.csv --events data/sample/events.csv --decisions data/sample/decisions.csv --as-of 2026-09-30 --out out
+      - name: Style, complexity limit and types
+        run: |
+          pip install "ruff>=0.6" "mypy>=1.11"
+          ruff check .
+          mypy
       - name: Engineering standards (ai-engineering-framework)
         run: |
           pip install "git+https://github.com/flam7791/ai-engineering-framework@v0.3.0"

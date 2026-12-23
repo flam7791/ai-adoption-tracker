@@ -56,7 +56,7 @@ class Row:
 
     @property
     def rationale_missing(self) -> bool:
-        return self.override and not self.decision.note
+        return self.override and self.decision is not None and not self.decision.note
 
 
 @dataclass(frozen=True)
@@ -68,15 +68,15 @@ class Review:
     issue_counts: dict[str, int]
 
     def totals(self) -> dict[str, float]:
+        current = [r.decision for r in self.rows if r.decision and r.decision_current]
         live = [r for r in self.rows if r.use_case.stage in ("pilot", "scale")]
         return {
             "use_cases": len(self.rows),
             "live": len(live),
             "value_eur_month": round(sum(r.metrics.value_eur_month for r in live), 0),
             "cost_eur_month": round(sum(r.use_case.monthly_cost_eur for r in live), 0),
-            "decisions_this_review": sum(1 for r in self.rows if r.decision_current),
-            "decisions_changed_by_pack": sum(1 for r in self.rows if r.decision_current
-                                             and r.decision.changed_by_pack.lower() == "yes"),
+            "decisions_this_review": len(current),
+            "decisions_changed_by_pack": sum(1 for d in current if d.changed_by_pack.lower() == "yes"),
             "overrides": sum(1 for r in self.rows if r.override),
             "overrides_without_rationale": sum(1 for r in self.rows if r.rationale_missing),
         }
